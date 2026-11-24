@@ -17,6 +17,17 @@
 <link rel="icon" href="assets/snaptab-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/snaptab-mark.png">
 <link rel="stylesheet" href="assets/snaptab.css?v=202611110907">
+<style>
+  #calculation-features { display: block; scroll-margin-top: 96px; }
+  #calculation-features .sec-head { margin-bottom: 28px; }
+  #calculation-features .xt { min-width: 0; }
+  #calculation-features .xt tbody th { font-weight: 400; }
+  #calculation-features .xt tbody tr + tr th { border-top: 1px solid var(--hair); }
+  #calculation-features .other-calculations { margin: 26px auto 0; max-width: 920px; color: var(--ink-2); text-align: center; }
+  @media (max-width: 480px) {
+    #calculation-features .xt :is(th, td) { padding-inline: 6px; }
+  }
+</style>
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!document.documentElement.hasAttribute("data-ready"))document.documentElement.classList.remove("js")},2500)</script>
 </head>
 <body>
@@ -105,25 +116,6 @@
       </div>
     </div>
 
-    <section class="feature" id="calculation-features" aria-labelledby="calculation-heading" style="scroll-margin-top:80px" data-reveal>
-      <div>
-        <h2 id="calculation-heading">机会分数与内置指标</h2>
-        <p>在出表方案中设置所需指标，SnapTab 会随 Excel 交叉表一起生成。</p>
-        <ul>
-          <li><strong>TGI 指数</strong>用分组比例除以总体比例，再乘以 100。若分组为 30%、总体为 20%，TGI 为 150。</li>
-          <li><strong>高分占比 T2B</strong>可将五分量表中打 4 分和 5 分的回答合并计算占比。</li>
-          <li><strong>映射后均值</strong>先给收入、价格等区间赋代表值，再计算均值。</li>
-          <li><strong>NET 分组合计</strong>将多个选项归为一组。多选题中，每位受访者在同一组内只计一次。</li>
-          <li><strong>品牌属性矩阵</strong>按品牌计算各属性的比例，可按非零作答或非缺失作答确定各品牌的样本基数。</li>
-        </ul>
-      </div>
-      <div class="feature-art">
-        <h3>机会分数示例</h3>
-        <p style="margin-top:12px;color:var(--ink-2)">用两张来源表的对应数值计算。将重要度记为 A、满意度记为 B，机会分数为 <code>A + MAX(A − B, 0)</code>。</p>
-        <p style="margin-top:12px;color:var(--ink-2)">同一属性的重要度为 70、满意度为 50 时，机会分数为 <strong>90</strong>。</p>
-      </div>
-    </section>
-
     <div class="feature flip" data-reveal>
       <div>
         <h2>和往期比</h2>
@@ -154,6 +146,36 @@
         <p style="font-size:21px;line-height:1.45;font-weight:600;letter-spacing:-0.015em">“一线城市的人明显更满意，主要多在‘非常满意’。可以再按年龄看看一线城市。”</p>
       </div>
     </div>
+
+    <section class="feature" id="calculation-features" aria-labelledby="calculation-heading" data-reveal>
+      <div class="sec-head">
+        <h2 id="calculation-heading">机会分数</h2>
+        <p>根据重要度和满意度，为改进事项排序。</p>
+      </div>
+      <figure class="shot" aria-labelledby="opportunity-table-title">
+        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>产品体验调研</span></div>
+        <div class="sheet">
+          <p class="sheet-title" id="opportunity-table-title">产品属性机会分数</p>
+          <table class="xt" aria-labelledby="opportunity-table-title" aria-describedby="opportunity-table-note">
+            <thead>
+              <tr>
+                <th scope="col">属性</th>
+                <th scope="col">重要度</th>
+                <th scope="col">满意度</th>
+                <th scope="col" class="gs hi">机会分数</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">售后服务</th><td>70%</td><td>50%</td><td class="gs hi"><strong>90</strong></td></tr>
+              <tr><th scope="row">操作便捷</th><td>78%</td><td>68%</td><td class="gs hi"><strong>88</strong></td></tr>
+              <tr><th scope="row">外观设计</th><td>66%</td><td>72%</td><td class="gs hi"><strong>66</strong></td></tr>
+            </tbody>
+          </table>
+          <p class="sheet-note" id="opportunity-table-note">机会分数 = 重要度 + MAX(重要度 − 满意度, 0)。按百分点代入，数据为示例。</p>
+        </div>
+      </figure>
+      <p class="other-calculations">还支持 TGI 指数、T2B 高分占比、映射后均值、NET 分组合计和品牌属性矩阵。</p>
+    </section>
   </div>
 </section>
 
