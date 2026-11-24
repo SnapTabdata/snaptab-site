@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>功能 - SnapTab | 问卷统计表、差异检验、加权、往期对比</title>
-<meta name="description" content="SnapTab 读取 SPSS 问卷数据，自动生成出表方案，输出 Excel 统计表（交叉表），标出差别是否可靠，支持按比例校正（加权）和往期对比。">
+<meta name="description" content="SnapTab 将 SPSS 问卷数据生成 Excel 交叉表，支持机会分数、TGI、高分占比、NET 分组合计、加权、显著性检验和往期对比。">
 <link rel="canonical" href="https://snaptabdata.github.io/snaptab-site/features.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://snaptabdata.github.io/snaptab-site/features.html">
 <meta property="og:title" content="功能 - SnapTab | 问卷统计表、差异检验、加权、往期对比">
-<meta property="og:description" content="SnapTab 读取 SPSS 问卷数据，自动生成出表方案，输出 Excel 统计表（交叉表），标出差别是否可靠，支持按比例校正（加权）和往期对比。">
+<meta property="og:description" content="SnapTab 将 SPSS 问卷数据生成 Excel 交叉表，支持机会分数、TGI、高分占比、NET 分组合计、加权、显著性检验和往期对比。">
 <meta property="og:image" content="https://snaptabdata.github.io/snaptab-site/assets/og-image.png">
 <meta property="og:locale" content="zh_CN">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -104,6 +104,25 @@
         <p style="margin-top:10px;color:var(--ink-2)">一线城市 420 人。明显高于二线（50%）和三线及以下（43%）。</p>
       </div>
     </div>
+
+    <section class="feature" id="calculation-features" aria-labelledby="calculation-heading" data-reveal>
+      <div>
+        <h2 id="calculation-heading">机会分数与内置指标</h2>
+        <p>在出表方案中设置所需指标，SnapTab 会随 Excel 交叉表一起生成。</p>
+        <ul>
+          <li><strong>TGI 指数</strong>用分组比例除以总体比例，再乘以 100。若分组为 30%、总体为 20%，TGI 为 150。</li>
+          <li><strong>高分占比 T2B</strong>可将五分量表中打 4 分和 5 分的回答合并计算占比。</li>
+          <li><strong>映射后均值</strong>先给收入、价格等区间赋代表值，再计算均值。</li>
+          <li><strong>NET 分组合计</strong>将多个选项归为一组。多选题中，每位受访者在同一组内只计一次。</li>
+          <li><strong>品牌属性矩阵</strong>按品牌计算各属性的比例，可按非零作答或非缺失作答确定各品牌的样本基数。</li>
+        </ul>
+      </div>
+      <div class="feature-art">
+        <h3>机会分数示例</h3>
+        <p style="margin-top:12px;color:var(--ink-2)">用两张来源表的对应数值计算。将重要度记为 A、满意度记为 B，机会分数为 <code>A + MAX(A − B, 0)</code>。</p>
+        <p style="margin-top:12px;color:var(--ink-2)">同一属性的重要度为 70、满意度为 50 时，机会分数为 <strong>90</strong>。</p>
+      </div>
+    </section>
 
     <div class="feature flip" data-reveal>
       <div>
